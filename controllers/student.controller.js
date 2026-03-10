@@ -3,9 +3,9 @@ import connection from "../database/connection.js";
 export const getStudent = (req, res) => {
   const idParam = req.params.id;
 
-  const query = `SELECT * FROM students WHERE id = ?`;
+  const mainQuery = `SELECT * FROM students WHERE id = ?`;
 
-  connection.query(query, idParam, (error, result) => {
+  connection.query(mainQuery, idParam, (error, result) => {
     if (error) {
       return res.status(500).json({
         message: "DB ERROR",
@@ -83,11 +83,11 @@ export const updateStudent = (req, res) => {
   const idParam = req.params.id;
   const { name, classroom, major } = req.body;
 
-  const query =
+  const mainQuery =
     "UPDATE students SET name = ?, classroom = ?, major = ? WHERE id = ?";
 
   connection.query(
-    query,
+    mainQuery,
     [name, classroom, major, idParam],
     (error, result) => {
       if (error) {
@@ -124,9 +124,9 @@ export const updateStudent = (req, res) => {
 export const deleteStudent = (req, res) => {
   const idParam = req.params.id;
 
-  const query = `DELETE FROM students WHERE id = ?`;
+  const mainQuery = `DELETE FROM students WHERE id = ?`;
 
-  connection.query(query, idParam, (error, result) => {
+  connection.query(mainQuery, idParam, (error, result) => {
     if (error) {
       return res.status(500).json({
         message: "DB ERROR",
